@@ -8,12 +8,12 @@ const services = [
 
 export function ServicesStrip() {
   return (
-    <section className="mx-auto max-w-7xl px-6 -mt-12 relative z-10">
-      <div className="grid gap-4 md:grid-cols-3">
+    <section className="relative z-10 mx-auto -mt-12 max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
         {services.map((s) => (
           <div
             key={s.title}
-            className="group rounded-xl border border-border bg-card p-6 shadow-card hover:shadow-brand transition-all"
+            className="group rounded-xl border border-border bg-card p-6 shadow-card transition-all hover:shadow-brand"
           >
             <div className="grid h-11 w-11 place-items-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
               <s.icon className="h-5 w-5" />

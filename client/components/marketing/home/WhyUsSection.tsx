@@ -23,11 +23,11 @@ export function WhyUsSection() {
   const featured = products.slice(0, 3);
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-24">
-      <div className="grid md:grid-cols-2 gap-12 items-center">
+    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <div className="grid items-center gap-12 md:grid-cols-2">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Why us</p>
-          <h2 className="mt-2 text-3xl md:text-4xl font-bold text-balance">
+          <h2 className="mt-3 text-balance text-3xl font-bold sm:text-4xl">
             A logistics partner that moves with your timeline.
           </h2>
           <p className="mt-4 text-muted-foreground">
@@ -47,9 +47,9 @@ export function WhyUsSection() {
             ))}
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {featured.map((p) => (
-            <div key={p.id} className="rounded-xl overflow-hidden border border-border bg-card shadow-card">
+            <div key={p.id} className="overflow-hidden rounded-xl border border-border bg-card shadow-card">
               <Image
                 src={p.image}
                 alt={p.name}
@@ -59,13 +59,12 @@ export function WhyUsSection() {
               />
               <div className="p-4">
                 <p className="text-sm font-semibold">{p.name}</p>
-               
               </div>
             </div>
           ))}
           <Link
             href="/products"
-            className="rounded-xl bg-secondary text-secondary-foreground p-6 flex flex-col justify-between hover:bg-primary hover:text-primary-foreground transition-colors"
+            className="flex flex-col justify-between rounded-xl bg-secondary p-6 text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
           >
             <span className="font-semibold">Browse full catalog</span>
             <ArrowRight className="h-5 w-5 self-end" />

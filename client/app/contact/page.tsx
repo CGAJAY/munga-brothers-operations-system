@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <MarketingLayout>
-      <section className="mx-auto max-w-7xl px-6 py-20">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <p className="text-xs font-semibold uppercase tracking-widest text-primary">Contact</p>
-        <h1 className="mt-2 text-4xl md:text-5xl font-bold">Let&apos;s talk.</h1>
-        <div className="mt-12 grid lg:grid-cols-2 gap-10">
+        <h1 className="mt-3 text-4xl font-bold sm:text-5xl">Let&apos;s talk.</h1>
+        <div className="mt-12 grid gap-10 md:grid-cols-2">
           <ContactInfo />
           <ContactForm />
         </div>

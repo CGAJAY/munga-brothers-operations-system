@@ -1,4 +1,5 @@
 import { Package, Truck, Wrench, Check } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 
 const services = [
   {
@@ -23,23 +24,28 @@ const services = [
 
 export function ServicesGrid() {
   return (
-    <section className="mx-auto max-w-7xl px-6 py-20 grid gap-6 md:grid-cols-3">
+    <section className="mx-auto grid max-w-7xl gap-6 px-4 py-16 sm:grid-cols-2 sm:px-6 sm:py-20 md:grid-cols-3 lg:px-8">
       {services.map((s) => (
-        <article key={s.title} className="rounded-xl border border-border bg-card p-7 shadow-card">
-          <div className="grid h-12 w-12 place-items-center rounded-lg bg-primary text-primary-foreground">
-            <s.icon className="h-6 w-6" />
-          </div>
-          <h2 className="mt-5 text-xl font-bold">{s.title}</h2>
-          <p className="mt-2 text-sm text-muted-foreground">{s.desc}</p>
-          <ul className="mt-5 space-y-2">
-            {s.bullets.map((b) => (
-              <li key={b} className="flex items-start gap-2 text-sm">
-                <Check className="h-4 w-4 text-primary mt-0.5" />
-                {b}
-              </li>
-            ))}
-          </ul>
-        </article>
+        <Card
+          key={s.title}
+          className="shadow-card ring-border transition-shadow hover:shadow-elevated"
+        >
+          <CardContent className="py-3">
+            <div className="grid size-12 place-items-center rounded-lg bg-primary text-primary-foreground shadow-brand">
+              <s.icon className="size-6" />
+            </div>
+            <h2 className="mt-5 text-xl font-bold">{s.title}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+            <ul className="mt-5 space-y-2">
+              {s.bullets.map((b) => (
+                <li key={b} className="flex items-start gap-2 text-sm">
+                  <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                  {b}
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
       ))}
     </section>
   );

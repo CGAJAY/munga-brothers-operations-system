@@ -3,11 +3,12 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { Loader2, LogOut } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Logo } from "@/components/marketing/Logo";
+import { Skeleton } from "@/components/ui/skeleton";
 import { logout } from "@/lib/api/auth";
 import { useCurrentUser, CURRENT_USER_QUERY_KEY } from "@/lib/hooks/use-current-user";
+import { DashboardShell } from "@/components/dashboard/DashboardShell";
+import { ComingSoonCard } from "@/components/dashboard/ComingSoonCard";
+import { dashboardNav } from "@/components/dashboard/nav-items";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -30,32 +31,37 @@ export default function DashboardPage() {
 
   if (isPending || isError) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Loader2 className="size-6 animate-spin text-muted-foreground" />
+      <div className="flex min-h-screen bg-background">
+        <div className="hidden lg:block lg:w-64 lg:shrink-0 lg:border-r lg:border-sidebar-border lg:bg-sidebar" />
+        <div className="flex flex-1 flex-col">
+          <div className="flex h-16 items-center justify-between border-b border-border px-4 sm:px-6">
+            <Skeleton className="h-6 w-28" />
+            <Skeleton className="size-9 rounded-full" />
+          </div>
+          <div className="grid gap-4 p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-3 lg:p-8">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Skeleton key={i} className="h-36 rounded-xl" />
+            ))}
+          </div>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="flex items-center justify-between border-b border-border px-6 py-4">
-        <Logo />
-        <Button variant="outline" size="sm" onClick={handleLogout}>
-          <LogOut className="size-4" />
-          Logout
-        </Button>
-      </header>
-
-      <main className="mx-auto max-w-5xl px-6 py-16">
-        <h1 className="text-2xl font-bold">Welcome back</h1>
+    <DashboardShell role={user.role} onLogout={handleLogout}>
+      <div className="rounded-xl border border-dashed border-border bg-card p-6">
+        <h2 className="text-2xl font-bold">Welcome back</h2>
         <p className="mt-2 text-muted-foreground">
           Signed in as <span className="font-medium text-foreground">{user.role}</span>.
         </p>
-        <p className="mt-8 rounded-lg border border-dashed border-border p-6 text-sm text-muted-foreground">
-          This is a placeholder. The real Admin/Manager operations dashboard
-          (orders, dispatch, drivers, trucks, reports) gets built here next.
-        </p>
-      </main>
-    </div>
+      </div>
+
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {dashboardNav.map((item) => (
+          <ComingSoonCard key={item.id} {...item} />
+        ))}
+      </div>
+    </DashboardShell>
   );
 }
