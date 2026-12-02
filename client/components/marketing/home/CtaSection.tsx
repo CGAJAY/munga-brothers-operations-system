@@ -11,7 +11,7 @@ export function CtaSection() {
             Need materials on site today?
           </h2>
           <p className="mt-2 text-primary-foreground/80">
-            Place an order and we'll dispatch within 24 hours.
+            Place an order and we&apos;ll dispatch within 24 hours.
           </p>
         </div>
         <Link href="/order">

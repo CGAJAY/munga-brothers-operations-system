@@ -19,7 +19,7 @@ export default function AboutPage() {
             Munga & Brothers started in 2013 with a single tipper truck and a promise: deliver on time, every time. Twelve years on, we run a fleet of trucks, supply premium materials to over 200 contractors, and hire out machinery on sites across the region.
           </p>
           <p className="text-muted-foreground leading-relaxed">
-            We're proudly family-owned and operator-led — every driver in our fleet is part of a performance and rewards program that keeps service standards high. When you order from us, you're working with a team that takes the job personally.
+            We&apos;re proudly family-owned and operator-led — every driver in our fleet is part of a performance and rewards program that keeps service standards high. When you order from us, you&apos;re working with a team that takes the job personally.
           </p>
         </div>
         <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
