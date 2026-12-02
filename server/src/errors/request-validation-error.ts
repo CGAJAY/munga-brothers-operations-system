@@ -1,5 +1,5 @@
-import { ISerializedError, IErrorResponse } from "../types";
-import { CustomError } from "./custom-error";
+import { ISerializedError, IErrorResponse } from "@/types/index.js";
+import { CustomError } from "./custom-error.js";
 
 export class RequestValidationError extends CustomError {
   statusCode = 400;

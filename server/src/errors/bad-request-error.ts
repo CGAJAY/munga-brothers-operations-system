@@ -1,5 +1,5 @@
-import { CustomError } from "./custom-error";
-import { IErrorResponse, ISerializedError } from "../types";
+import { CustomError } from "./custom-error.js";
+import { IErrorResponse, ISerializedError } from "@/types/index.js";
 
 export class BadRequestError extends CustomError {
   statusCode = 400;

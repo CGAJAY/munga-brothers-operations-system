@@ -1,6 +1,5 @@
 import mongoose, { Schema, Document, Model } from "mongoose";
-import { UserRole } from "../../types";
-
+import { ROLES, USER_ROLES, type Role } from "@/constants/roles.js";
 
 export interface IUser extends Document {
   firstName: string;
@@ -8,7 +7,7 @@ export interface IUser extends Document {
   email: string;
   phone?: string;
   password: string;
-  role: UserRole;
+  role: Role;
   isActive: boolean;
   createdAt: Date;
   updatedAt: Date;
@@ -50,8 +49,8 @@ const userSchema = new Schema<IUser>(
 
     role: {
       type: String,
-      enum: ["Admin", "Manager"],
-      default: "Manager",
+      enum: USER_ROLES,
+      default: ROLES.MANAGER,
     },
 
     isActive: {
@@ -64,9 +63,16 @@ const userSchema = new Schema<IUser>(
   }
 );
 
-// INDEXES
-userSchema.index({ email: 1 }); // Index on email for faster lookups
-
+// `select: false` only hides the password from query results by default -
+// it does not strip it from a document instance returned straight out of
+// .create()/.save(). This transform guarantees the hash never serializes
+// out of res.json(), regardless of which code path produced the document.
+userSchema.set("toJSON", {
+  transform: (_doc, ret) => {
+    delete (ret as { password?: string }).password;
+    return ret;
+  },
+});
 
 export const User: Model<IUser> =
   mongoose.models.User || mongoose.model<IUser>("User", userSchema);

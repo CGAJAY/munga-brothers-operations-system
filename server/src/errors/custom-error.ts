@@ -1,4 +1,4 @@
-import { IErrorResponse, ISerializedError } from "../types";
+import { IErrorResponse, ISerializedError } from "@/types/index.js";
 
 export abstract class CustomError extends Error {
   abstract statusCode: number;

@@ -1,8 +1,4 @@
-import { JwtPayload } from "jsonwebtoken";
-
-export type SameSite = boolean | "none" | "strict" | "lax" | undefined;
-
-export type UserRole = "Admin" | "Manager";
+import type { Role } from "@/constants/roles.js";
 
 export interface ISerializedError {
   message: string;
@@ -19,22 +15,15 @@ export interface IErrorResponse<T> {
   errors: T[];
 }
 
-export interface IUser {
-  _id: string;
-  firstName: string;
-  lastName: string;
-  email: string;
-  username: string;
-  password: string;
-  createdAt: string;
-  updatedAt: string;
+export interface AuthUser {
+  id: string;
+  role: Role;
 }
 
-export interface IJWTUser {
-  _id: IUser["_id"];
-}
-
-// TJWTPayload which extends JWTPayload to include user
-export interface IJWTPayload extends JwtPayload {
-  user: IJWTUser;
+declare global {
+  namespace Express {
+    interface Request {
+      user?: AuthUser;
+    }
+  }
 }

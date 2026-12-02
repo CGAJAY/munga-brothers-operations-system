@@ -2,13 +2,16 @@
   "name": "munga-brothers-server",
   "version": "1.0.0",
   "description": "Backend API for Munga & Brothers Supplies Digital Operations & Logistics System",
-  "main": "dist/server.js",
+  "main": "dist/index.js",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
-    "typecheck": "tsc --noEmit"
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc && tsc-alias",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "seed:admin": "tsx src/scripts/seed-admin.ts"
   },
   "keywords": [
     "logistics",
@@ -33,6 +36,7 @@
     "mongoose": "^9.6.2",
     "morgan": "^1.10.1",
     "resend": "^6.12.3",
+    "socket.io": "^4.8.4",
     "zod": "^4.4.3"
   },
   "devDependencies": {
@@ -44,7 +48,19 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/morgan": "^1.9.10",
     "@types/node": "^25.8.0",
+    "@types/supertest": "^6.0.2",
+    "mongodb-memory-server": "^10.1.2",
+    "supertest": "^7.0.0",
+    "tsc-alias": "^1.8.10",
     "tsx": "^4.22.1",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vitest": "^2.1.8"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true,
+    "esbuild@0.28.0": true,
+    "esbuild@0.21.5": true,
+    "fsevents@2.3.3": true,
+    "mongodb-memory-server@10.4.3": true
   }
 }

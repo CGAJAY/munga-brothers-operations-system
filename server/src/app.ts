@@ -4,19 +4,22 @@ import helmet from "helmet";
 import compression from "compression";
 import cookieParser from "cookie-parser";
 import morgan from "morgan";
+import { StatusCodes } from "http-status-codes";
 
-import { NotFoundError } from "./errors";
-import { errorHandler } from "./middleware";
+import { API_PREFIX, APP_NAME, env } from "@/constants/index.js";
+import { NotFoundError } from "@/errors/index.js";
+import { errorHandler } from "@/middleware/index.js";
+import { router } from "@/routes/index.js";
 
-const app = express(); // Create Express app instance
+export const app = express();
 
 // Security headers
-app.use(helmet()); // Helps secure Express apps by setting various HTTP headers
+app.use(helmet());
 
 // Enable CORS
 app.use(
   cors({
-    origin: process.env.CLIENT_URL,
+    origin: env.CLIENT_ORIGIN,
     credentials: true,
   })
 );
@@ -32,30 +35,19 @@ app.use(morgan("dev"));
 
 // Parse JSON and URL-encoded bodies
 app.use(express.json());
-
-// Parse URL-encoded bodies (for form submissions)
-app.use(
-  express.urlencoded({
-    extended: true,
-  })
-);
+app.use(express.urlencoded({ extended: true }));
 
 // Basic route for testing
-app.get("/", (req, res) => {
-  res.send("Welcome to Munga & Brothers Supplies API!");
+app.get("/", (_req, res) => {
+  res.status(StatusCodes.OK).json({ message: `${APP_NAME} API is running` });
 });
 
-// TODO: Add your API routes here
-// app.use("/api/v1/auth", authRoutes);
-// app.use("/api/v1/orders", orderRoutes);
-
+app.use(API_PREFIX, router);
 
 // Handle 404 for undefined routes
-app.use((req, res, next) => {
-  next(new NotFoundError());
+app.use((req, _res, next) => {
+  next(new NotFoundError(`Route not found: ${req.method} ${req.originalUrl}`));
 });
 
-// Global error handler
+// Global error handler - must be last
 app.use(errorHandler);
-
-export default app;
